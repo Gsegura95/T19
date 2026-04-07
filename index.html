@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test 19 - Full Exam</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #081426;
+    color: #f3f7ff;
+}
+.container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 24px;
+}
+h1 {
+    text-align: center;
+    margin-bottom: 8px;
+}
+.sub {
+    text-align: center;
+    color: #b9c8e6;
+    margin-bottom: 24px;
+}
+.scorebox {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(8,20,38,0.95);
+    padding: 12px 0 16px;
+    backdrop-filter: blur(6px);
+}
+.progress {
+    background: #13284a;
+    border-radius: 999px;
+    overflow: hidden;
+    height: 12px;
+    margin-top: 8px;
+}
+.bar {
+    height: 100%;
+    width: 0%;
+    background: #77a8ff;
+    transition: width 0.25s ease;
+}
+.question {
+    background: #10223f;
+    border: 1px solid #20385f;
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+}
+.question p {
+    margin-top: 0;
+    line-height: 1.5;
+}
+label {
+    display: block;
+    margin: 10px 0;
+    padding: 10px 12px;
+    background: #0c1a31;
+    border-radius: 10px;
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+label:hover {
+    border-color: #4f79bd;
+}
+input[type="radio"] {
+    margin-right: 10px;
+}
+.controls {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 26px 0;
+}
+button {
+    background: #77a8ff;
+    color: #081426;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 18px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+button.secondary {
+    background: #d7e4ff;
+}
+.result {
+    display: none;
+    background: #10223f;
+    border: 1px solid #20385f;
+    border-radius: 16px;
+    padding: 20px;
+    margin: 20px 0 40px;
+}
+.result h2, .result h3 {
+    margin-top: 0;
+}
+.review-item {
+    background: #0c1a31;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+.good {
+    color: #9ef0af;
+}
+.bad {
+    color: #ffb0b0;
+}
+.small {
+    color: #b9c8e6;
+    font-size: 14px;
+}
+@media (max-width: 640px) {
+    .container { padding: 14px; }
+    button { width: 100%; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="scorebox">
+        <h1>Test 19 - Full Exam</h1>
+        <div class="sub">79 questions • randomized answer positions • score + missed questions at the end</div>
+        <div class="small">Answered: <span id="answeredCount">0</span>/79</div>
+        <div class="progress"><div class="bar" id="bar"></div></div>
+    </div>
+
+    <form id="quizForm">
+        <div class="question" id="q1">
+<p><strong>1.</strong> Which group is statistically more likely to be a victim of child abuse?</p>
+<label><input type="radio" name="q1" value="A"> A. Boys</label>
+<label><input type="radio" name="q1" value="B"> B. Elderly persons</label>
+<label><input type="radio" name="q1" value="C"> C. Adult males</label>
+<label><input type="radio" name="q1" value="D"> D. Girls</label>
+</div><div class="question" id="q2">
+<p><strong>2.</strong> Which of the following is listed as a force that encourages cooperation?</p>
+<label><input type="radio" name="q2" value="A"> A. Fear of consequences</label>
+<label><input type="radio" name="q2" value="B"> B. Desire for isolation</label>
+<label><input type="radio" name="q2" value="C"> C. Avoidance of guilt</label>
+<label><input type="radio" name="q2" value="D"> D. Lack of recognition</label>
+</div><div class="question" id="q3">
+<p><strong>3.</strong> According to the test sheet, what is the most common reason people cooperate?</p>
+<label><input type="radio" name="q3" value="A"> A. Moral duty</label>
+<label><input type="radio" name="q3" value="B"> B. Fear of consequences</label>
+<label><input type="radio" name="q3" value="C"> C. Desire to please others</label>
+<label><input type="radio" name="q3" value="D"> D. Revenge and money</label>
+</div><div class="question" id="q4">
+<p><strong>4.</strong> Which is part of the criteria for the first type of identification procedure?</p>
+<label><input type="radio" name="q4" value="A"> A. Conducted weeks after the crime</label>
+<label><input type="radio" name="q4" value="B"> B. Must occur at headquarters</label>
+<label><input type="radio" name="q4" value="C"> C. Suspect matches the witness description</label>
+<label><input type="radio" name="q4" value="D"> D. Requires at least six photographs</label>
+</div><div class="question" id="q5">
+<p><strong>5.</strong> For the second type of identification procedure, a photo array should contain at least:</p>
+<label><input type="radio" name="q5" value="A"> A. 8 photos</label>
+<label><input type="radio" name="q5" value="B"> B. 6 photos</label>
+<label><input type="radio" name="q5" value="C"> C. 5 photos</label>
+<label><input type="radio" name="q5" value="D"> D. 4 photos</label>
+</div><div class="question" id="q6">
+<p><strong>6.</strong> One problem with eyewitness identification is that:</p>
+<label><input type="radio" name="q6" value="A"> A. Witnesses become more observant</label>
+<label><input type="radio" name="q6" value="B"> B. Victims remember every detail clearly</label>
+<label><input type="radio" name="q6" value="C"> C. Perceptions tend to be inaccurate under stress</label>
+<label><input type="radio" name="q6" value="D"> D. Perception improves during stress</label>
+</div><div class="question" id="q7">
+<p><strong>7.</strong> A show-up or confrontation between a witness and suspect is known as a:</p>
+<label><input type="radio" name="q7" value="A"> A. Stand up</label>
+<label><input type="radio" name="q7" value="B"> B. Canvas</label>
+<label><input type="radio" name="q7" value="C"> C. Field interview</label>
+<label><input type="radio" name="q7" value="D"> D. Lineup</label>
+</div><div class="question" id="q8">
+<p><strong>8.</strong> Which is one of an officer’s jobs during a homicide investigation?</p>
+<label><input type="radio" name="q8" value="A"> A. Move the body to secure it</label>
+<label><input type="radio" name="q8" value="B"> B. Release evidence to detectives immediately</label>
+<label><input type="radio" name="q8" value="C"> C. Hold the scene</label>
+<label><input type="radio" name="q8" value="D"> D. Question the media</label>
+</div><div class="question" id="q9">
+<p><strong>9.</strong> At a scene, an officer should never:</p>
+<label><input type="radio" name="q9" value="A"> A. Prohibit EMS from rendering aid</label>
+<label><input type="radio" name="q9" value="B"> B. Document notification</label>
+<label><input type="radio" name="q9" value="C"> C. Secure the perimeter</label>
+<label><input type="radio" name="q9" value="D"> D. Identify witnesses</label>
+</div><div class="question" id="q10">
+<p><strong>10.</strong> When maintaining a scene, an officer should not:</p>
+<label><input type="radio" name="q10" value="A"> A. Document the time</label>
+<label><input type="radio" name="q10" value="B"> B. Disturb evidence unless giving aid or making an arrest</label>
+<label><input type="radio" name="q10" value="C"> C. Separate witnesses</label>
+<label><input type="radio" name="q10" value="D"> D. Note witness locations</label>
+</div><div class="question" id="q11">
+<p><strong>11.</strong> Which is part of maintaining proper chain of custody?</p>
+<label><input type="radio" name="q11" value="A"> A. Use vague descriptions</label>
+<label><input type="radio" name="q11" value="B"> B. Skip storage locations</label>
+<label><input type="radio" name="q11" value="C"> C. Record the time property changes hands</label>
+<label><input type="radio" name="q11" value="D"> D. Let many people handle the evidence</label>
+</div><div class="question" id="q12">
+<p><strong>12.</strong> In burglary and criminal trespass cases, the officer should record:</p>
+<label><input type="radio" name="q12" value="A"> A. The date and hour or critical time span of occurrence</label>
+<label><input type="radio" name="q12" value="B"> B. Only the victim’s estimate of loss</label>
+<label><input type="radio" name="q12" value="C"> C. Only the time the report was typed</label>
+<label><input type="radio" name="q12" value="D"> D. The suspect’s full history</label>
+</div><div class="question" id="q13">
+<p><strong>13.</strong> The coroner investigates all of the following except:</p>
+<label><input type="radio" name="q13" value="A"> A. Deaths involving chemical injury</label>
+<label><input type="radio" name="q13" value="B"> B. Trauma-related deaths</label>
+<label><input type="radio" name="q13" value="C"> C. Natural deaths</label>
+<label><input type="radio" name="q13" value="D"> D. Drug overdose deaths</label>
+</div><div class="question" id="q14">
+<p><strong>14.</strong> True or false on the test sheet: the office of coroner can be elected or appointed and does not have to be a doctor.</p>
+<label><input type="radio" name="q14" value="A"> A. Only if appointed</label>
+<label><input type="radio" name="q14" value="B"> B. Only in large counties</label>
+<label><input type="radio" name="q14" value="C"> C. False</label>
+<label><input type="radio" name="q14" value="D"> D. True</label>
+</div><div class="question" id="q15">
+<p><strong>15.</strong> Putrefaction refers to:</p>
+<label><input type="radio" name="q15" value="A"> A. Muscular stiffening</label>
+<label><input type="radio" name="q15" value="B"> B. Bacterial activity causing decomposition</label>
+<label><input type="radio" name="q15" value="C"> C. Drying of the corneas</label>
+<label><input type="radio" name="q15" value="D"> D. Body cooling after death</label>
+</div><div class="question" id="q16">
+<p><strong>16.</strong> Is a glassy eye considered common in death according to the sheet?</p>
+<label><input type="radio" name="q16" value="A"> A. Yes</label>
+<label><input type="radio" name="q16" value="B"> B. Only in drowning cases</label>
+<label><input type="radio" name="q16" value="C"> C. No</label>
+<label><input type="radio" name="q16" value="D"> D. Only in homicides</label>
+</div><div class="question" id="q17">
+<p><strong>17.</strong> A medico-legal autopsy is required under Pennsylvania county codes for:</p>
+<label><input type="radio" name="q17" value="A"> A. Only traffic fatalities</label>
+<label><input type="radio" name="q17" value="B"> B. Any hospital death</label>
+<label><input type="radio" name="q17" value="C"> C. Only homicides</label>
+<label><input type="radio" name="q17" value="D"> D. Homicides, suicides, and sudden unexpected deaths</label>
+</div><div class="question" id="q18">
+<p><strong>18.</strong> According to the sheet, a medico-legal autopsy is not used to determine:</p>
+<label><input type="radio" name="q18" value="A"> A. Mode of death</label>
+<label><input type="radio" name="q18" value="B"> B. Manner of death</label>
+<label><input type="radio" name="q18" value="C"> C. Time of death</label>
+<label><input type="radio" name="q18" value="D"> D. Cause of death</label>
+</div><div class="question" id="q19">
+<p><strong>19.</strong> Does the coroner investigate prison deaths, drownings, narcotics deaths, and in-custody deaths?</p>
+<label><input type="radio" name="q19" value="A"> A. Only if requested by police</label>
+<label><input type="radio" name="q19" value="B"> B. Yes</label>
+<label><input type="radio" name="q19" value="C"> C. No</label>
+<label><input type="radio" name="q19" value="D"> D. Only drownings</label>
+</div><div class="question" id="q20">
+<p><strong>20.</strong> The National Center for Victims of Crime statistic listed for child sexual abuse is:</p>
+<label><input type="radio" name="q20" value="A"> A. 1 in 10 girls and 1 in 10 boys</label>
+<label><input type="radio" name="q20" value="B"> B. 1 in 20 girls and 1 in 5 boys</label>
+<label><input type="radio" name="q20" value="C"> C. 1 in 5 girls and 1 in 20 boys</label>
+<label><input type="radio" name="q20" value="D"> D. 1 in 4 girls and 1 in 8 boys</label>
+</div><div class="question" id="q21">
+<p><strong>21.</strong> The standard for evidence collection in sexual assault cases is:</p>
+<label><input type="radio" name="q21" value="A"> A. 24 hours</label>
+<label><input type="radio" name="q21" value="B"> B. 72 hours</label>
+<label><input type="radio" name="q21" value="C"> C. 48 hours</label>
+<label><input type="radio" name="q21" value="D"> D. 96 hours</label>
+</div><div class="question" id="q22">
+<p><strong>22.</strong> Under Rape Shield Law, evidence of a victim’s past sexual behavior is:</p>
+<label><input type="radio" name="q22" value="A"> A. Not admissible</label>
+<label><input type="radio" name="q22" value="B"> B. Admissible if recent</label>
+<label><input type="radio" name="q22" value="C"> C. Only admissible in juvenile cases</label>
+<label><input type="radio" name="q22" value="D"> D. Always admissible</label>
+</div><div class="question" id="q23">
+<p><strong>23.</strong> Which member is not required on a S.A.R.T. team according to the test?</p>
+<label><input type="radio" name="q23" value="A"> A. Victim advocate</label>
+<label><input type="radio" name="q23" value="B"> B. SANE nurse</label>
+<label><input type="radio" name="q23" value="C"> C. Law enforcement officer</label>
+<label><input type="radio" name="q23" value="D"> D. Doctor</label>
+</div><div class="question" id="q24">
+<p><strong>24.</strong> Is a neighbor a mandated reporter for child abuse under the test sheet?</p>
+<label><input type="radio" name="q24" value="A"> A. Only if over 18</label>
+<label><input type="radio" name="q24" value="B"> B. Only if related</label>
+<label><input type="radio" name="q24" value="C"> C. No</label>
+<label><input type="radio" name="q24" value="D"> D. Yes</label>
+</div><div class="question" id="q25">
+<p><strong>25.</strong> Which must be included in community notification for a sexually violent predator?</p>
+<label><input type="radio" name="q25" value="A"> A. Name, residence address, and photograph</label>
+<label><input type="radio" name="q25" value="B"> B. Prior grades</label>
+<label><input type="radio" name="q25" value="C"> C. Employment application</label>
+<label><input type="radio" name="q25" value="D"> D. School history</label>
+</div><div class="question" id="q26">
+<p><strong>26.</strong> When a sexually violent predator moves into a neighborhood, who must be notified?</p>
+<label><input type="radio" name="q26" value="A"> A. Only the mayor’s office</label>
+<label><input type="radio" name="q26" value="B"> B. Only nearby police officers</label>
+<label><input type="radio" name="q26" value="C"> C. Only the school district</label>
+<label><input type="radio" name="q26" value="D"> D. Neighbors and those within 1,000 feet or the 25 closest homes</label>
+</div><div class="question" id="q27">
+<p><strong>27.</strong> The gradual process used to exploit children and teens is called:</p>
+<label><input type="radio" name="q27" value="A"> A. Grooming</label>
+<label><input type="radio" name="q27" value="B"> B. Harassment</label>
+<label><input type="radio" name="q27" value="C"> C. Trafficking</label>
+<label><input type="radio" name="q27" value="D"> D. Conditioning</label>
+</div><div class="question" id="q28">
+<p><strong>28.</strong> According to the sheet, sex trafficking most likely happens at:</p>
+<label><input type="radio" name="q28" value="A"> A. Schools</label>
+<label><input type="radio" name="q28" value="B"> B. Airports</label>
+<label><input type="radio" name="q28" value="C"> C. Truck stops</label>
+<label><input type="radio" name="q28" value="D"> D. Shopping malls</label>
+</div><div class="question" id="q29">
+<p><strong>29.</strong> Which is an example of a mandated reporter for children?</p>
+<label><input type="radio" name="q29" value="A"> A. Neighbor</label>
+<label><input type="radio" name="q29" value="B"> B. Cashier</label>
+<label><input type="radio" name="q29" value="C"> C. Mail carrier</label>
+<label><input type="radio" name="q29" value="D"> D. Teacher</label>
+</div><div class="question" id="q30">
+<p><strong>30.</strong> Which is listed as an example of child abuse?</p>
+<label><input type="radio" name="q30" value="A"> A. Curfew enforcement</label>
+<label><input type="radio" name="q30" value="B"> B. Peer disagreement</label>
+<label><input type="radio" name="q30" value="C"> C. Physical neglect</label>
+<label><input type="radio" name="q30" value="D"> D. Reasonable household chores</label>
+</div><div class="question" id="q31">
+<p><strong>31.</strong> Which is not listed as a sign or symptom of shaken baby syndrome?</p>
+<label><input type="radio" name="q31" value="A"> A. Lethargy</label>
+<label><input type="radio" name="q31" value="B"> B. Diarrhea</label>
+<label><input type="radio" name="q31" value="C"> C. Seizures</label>
+<label><input type="radio" name="q31" value="D"> D. Vomiting</label>
+</div><div class="question" id="q32">
+<p><strong>32.</strong> Which action may be excluded from child abuse according to the sheet?</p>
+<label><input type="radio" name="q32" value="A"> A. Serious mental injury</label>
+<label><input type="radio" name="q32" value="B"> B. Sexual exploitation</label>
+<label><input type="radio" name="q32" value="C"> C. Homicide</label>
+<label><input type="radio" name="q32" value="D"> D. Practice of religious belief</label>
+</div><div class="question" id="q33">
+<p><strong>33.</strong> Which may indicate sexual abuse in a child?</p>
+<label><input type="radio" name="q33" value="A"> A. Bedwetting after being dry</label>
+<label><input type="radio" name="q33" value="B"> B. Perfect sleep habits</label>
+<label><input type="radio" name="q33" value="C"> C. Improved school attendance</label>
+<label><input type="radio" name="q33" value="D"> D. Increased appetite</label>
+</div><div class="question" id="q34">
+<p><strong>34.</strong> A common mistake to avoid in emergency protective custody is:</p>
+<label><input type="radio" name="q34" value="A"> A. Documenting the removal</label>
+<label><input type="radio" name="q34" value="B"> B. Making premature accusations</label>
+<label><input type="radio" name="q34" value="C"> C. Notifying the county agency</label>
+<label><input type="radio" name="q34" value="D"> D. Explaining required forms</label>
+</div><div class="question" id="q35">
+<p><strong>35.</strong> When a child is taken into custody, the guardian and county agency must be notified immediately, and an application for a protective custody order must be made within:</p>
+<label><input type="radio" name="q35" value="A"> A. 24 hours</label>
+<label><input type="radio" name="q35" value="B"> B. 12 hours</label>
+<label><input type="radio" name="q35" value="C"> C. 48 hours</label>
+<label><input type="radio" name="q35" value="D"> D. 72 hours</label>
+</div><div class="question" id="q36">
+<p><strong>36.</strong> Crime against the elderly is defined on the sheet as neglect by a caretaker who:</p>
+<label><input type="radio" name="q36" value="A"> A. Refuses to pay utility bills only</label>
+<label><input type="radio" name="q36" value="B"> B. Causes bodily injury by failing to provide necessary care</label>
+<label><input type="radio" name="q36" value="C"> C. Is unrelated by blood</label>
+<label><input type="radio" name="q36" value="D"> D. Misses one appointment</label>
+</div><div class="question" id="q37">
+<p><strong>37.</strong> Any adult who requires assistance to meet basic needs due to physical or cognitive impairment is a:</p>
+<label><input type="radio" name="q37" value="A"> A. Mandated reporter</label>
+<label><input type="radio" name="q37" value="B"> B. Dependent minor</label>
+<label><input type="radio" name="q37" value="C"> C. Care-dependent person</label>
+<label><input type="radio" name="q37" value="D"> D. Protected witness</label>
+</div><div class="question" id="q38">
+<p><strong>38.</strong> An owner or employee of a nursing home, personal care home, adult day center, home health agency, or service provider is a:</p>
+<label><input type="radio" name="q38" value="A"> A. Caseworker</label>
+<label><input type="radio" name="q38" value="B"> B. Advocate</label>
+<label><input type="radio" name="q38" value="C"> C. Guardian</label>
+<label><input type="radio" name="q38" value="D"> D. Caretaker</label>
+</div><div class="question" id="q39">
+<p><strong>39.</strong> Under Act 28, elder abuse must be reported when there is a reasonable belief that a care-dependent person in a facility has suffered bodily injury, serious bodily injury, or:</p>
+<label><input type="radio" name="q39" value="A"> A. Unlawful restraint</label>
+<label><input type="radio" name="q39" value="B"> B. A family dispute</label>
+<label><input type="radio" name="q39" value="C"> C. Property damage</label>
+<label><input type="radio" name="q39" value="D"> D. A financial loss only</label>
+</div><div class="question" id="q40">
+<p><strong>40.</strong> Refusing or failing to carry out caretaking responsibilities, such as withholding food or medicine, is:</p>
+<label><input type="radio" name="q40" value="A"> A. Abandonment</label>
+<label><input type="radio" name="q40" value="B"> B. Neglect</label>
+<label><input type="radio" name="q40" value="C"> C. Passive resistance</label>
+<label><input type="radio" name="q40" value="D"> D. Assault</label>
+</div><div class="question" id="q41">
+<p><strong>41.</strong> Wandering and getting lost is dangerous and common among people with dementia and can happen during:</p>
+<label><input type="radio" name="q41" value="A"> A. Only the late stage</label>
+<label><input type="radio" name="q41" value="B"> B. Only the early stage</label>
+<label><input type="radio" name="q41" value="C"> C. Any stage</label>
+<label><input type="radio" name="q41" value="D"> D. Only after hospitalization</label>
+</div><div class="question" id="q42">
+<p><strong>42.</strong> In investigating computer crimes, law enforcement’s goal is to obtain the:</p>
+<label><input type="radio" name="q42" value="A"> A. Profile photo</label>
+<label><input type="radio" name="q42" value="B"> B. Screen name</label>
+<label><input type="radio" name="q42" value="C"> C. Password</label>
+<label><input type="radio" name="q42" value="D"> D. IP address</label>
+</div><div class="question" id="q43">
+<p><strong>43.</strong> Information visible on Facebook or YouTube to anyone with a browser is essentially in:</p>
+<label><input type="radio" name="q43" value="A"> A. A closed network</label>
+<label><input type="radio" name="q43" value="B"> B. Plain view</label>
+<label><input type="radio" name="q43" value="C"> C. Protected status</label>
+<label><input type="radio" name="q43" value="D"> D. A hidden folder</label>
+</div><div class="question" id="q44">
+<p><strong>44.</strong> To gain access to a private social media or web account, an officer needs a:</p>
+<label><input type="radio" name="q44" value="A"> A. Verbal consent from any officer</label>
+<label><input type="radio" name="q44" value="B"> B. Subpoena only</label>
+<label><input type="radio" name="q44" value="C"> C. Search warrant</label>
+<label><input type="radio" name="q44" value="D"> D. Court order from probation</label>
+</div><div class="question" id="q45">
+<p><strong>45.</strong> IP addresses can be found in:</p>
+<label><input type="radio" name="q45" value="A"> A. Only social media</label>
+<label><input type="radio" name="q45" value="B"> B. Only websites</label>
+<label><input type="radio" name="q45" value="C"> C. Only emails</label>
+<label><input type="radio" name="q45" value="D"> D. Emails, websites, web server logs, and credit card statements</label>
+</div><div class="question" id="q46">
+<p><strong>46.</strong> The implications of using social networking sites during a trial are described on the sheet as:</p>
+<label><input type="radio" name="q46" value="A"> A. Minimal</label>
+<label><input type="radio" name="q46" value="B"> B. Boundless</label>
+<label><input type="radio" name="q46" value="C"> C. Manageable</label>
+<label><input type="radio" name="q46" value="D"> D. Temporary</label>
+</div><div class="question" id="q47">
+<p><strong>47.</strong> Websites and online communications used by large groups to share information and develop social and professional contacts are known as:</p>
+<label><input type="radio" name="q47" value="A"> A. Data caches</label>
+<label><input type="radio" name="q47" value="B"> B. Broadcast media</label>
+<label><input type="radio" name="q47" value="C"> C. Social media</label>
+<label><input type="radio" name="q47" value="D"> D. Encrypted evidence</label>
+</div><div class="question" id="q48">
+<p><strong>48.</strong> On the sheet, Snapchat messages last up to 10 seconds before disappearing, and Twitter posts are limited to:</p>
+<label><input type="radio" name="q48" value="A"> A. 280 characters</label>
+<label><input type="radio" name="q48" value="B"> B. 140 characters</label>
+<label><input type="radio" name="q48" value="C"> C. 500 characters</label>
+<label><input type="radio" name="q48" value="D"> D. 240 characters</label>
+</div><div class="question" id="q49">
+<p><strong>49.</strong> The clandestine collection and analysis of information about persons or organizations without being detected is:</p>
+<label><input type="radio" name="q49" value="A"> A. Reconciling</label>
+<label><input type="radio" name="q49" value="B"> B. Canvassing</label>
+<label><input type="radio" name="q49" value="C"> C. Interrogation</label>
+<label><input type="radio" name="q49" value="D"> D. Surveillance</label>
+</div><div class="question" id="q50">
+<p><strong>50.</strong> A covert operation is primarily used to:</p>
+<label><input type="radio" name="q50" value="A"> A. Collect taxes</label>
+<label><input type="radio" name="q50" value="B"> B. Reduce paperwork</label>
+<label><input type="radio" name="q50" value="C"> C. Protect an undercover officer</label>
+<label><input type="radio" name="q50" value="D"> D. Issue warrants</label>
+</div><div class="question" id="q51">
+<p><strong>51.</strong> The two legal considerations with informants are:</p>
+<label><input type="radio" name="q51" value="A"> A. Credibility and reliability</label>
+<label><input type="radio" name="q51" value="B"> B. Searches and seizures</label>
+<label><input type="radio" name="q51" value="C"> C. Training and rank</label>
+<label><input type="radio" name="q51" value="D"> D. Supervision and uniforms</label>
+</div><div class="question" id="q52">
+<p><strong>52.</strong> If at all possible, officers should avoid:</p>
+<label><input type="radio" name="q52" value="A"> A. Technical surveillance</label>
+<label><input type="radio" name="q52" value="B"> B. One-officer surveillance</label>
+<label><input type="radio" name="q52" value="C"> C. Two-officer surveillance</label>
+<label><input type="radio" name="q52" value="D"> D. Fixed surveillance</label>
+</div><div class="question" id="q53">
+<p><strong>53.</strong> Combined foot and vehicle surveillance is most often utilized:</p>
+<label><input type="radio" name="q53" value="A"> A. In rural areas with heavy traffic</label>
+<label><input type="radio" name="q53" value="B"> B. Only on highways</label>
+<label><input type="radio" name="q53" value="C"> C. In urban areas where traffic is light</label>
+<label><input type="radio" name="q53" value="D"> D. Only in parking garages</label>
+</div><div class="question" id="q54">
+<p><strong>54.</strong> Which statement about three-car surveillance is correct?</p>
+<label><input type="radio" name="q54" value="A"> A. Positions of surveillance vehicles can be changed frequently</label>
+<label><input type="radio" name="q54" value="B"> B. Vehicle 2 must always stay fixed</label>
+<label><input type="radio" name="q54" value="C"> C. It is only used on one-way streets</label>
+<label><input type="radio" name="q54" value="D"> D. Lead vehicle should never change</label>
+</div><div class="question" id="q55">
+<p><strong>55.</strong> The social networking site known for short messages called tweets limited to 280 characters is:</p>
+<label><input type="radio" name="q55" value="A"> A. LinkedIn</label>
+<label><input type="radio" name="q55" value="B"> B. Instagram</label>
+<label><input type="radio" name="q55" value="C"> C. TikTok</label>
+<label><input type="radio" name="q55" value="D"> D. Twitter</label>
+</div><div class="question" id="q56">
+<p><strong>56.</strong> According to the sheet, no two people have the same IP address, but IP addresses:</p>
+<label><input type="radio" name="q56" value="A"> A. Are always tied to one phone</label>
+<label><input type="radio" name="q56" value="B"> B. Can never be altered</label>
+<label><input type="radio" name="q56" value="C"> C. Can be changed easily and frequently</label>
+<label><input type="radio" name="q56" value="D"> D. Disappear after 24 hours</label>
+</div><div class="question" id="q57">
+<p><strong>57.</strong> Modus operandi means:</p>
+<label><input type="radio" name="q57" value="A"> A. A manner in which a crime is committed</label>
+<label><input type="radio" name="q57" value="B"> B. The cause of death</label>
+<label><input type="radio" name="q57" value="C"> C. A legal confession</label>
+<label><input type="radio" name="q57" value="D"> D. The motive for a crime</label>
+</div><div class="question" id="q58">
+<p><strong>58.</strong> When photographing a body, the sheet says to photograph it from at least:</p>
+<label><input type="radio" name="q58" value="A"> A. 2 angles</label>
+<label><input type="radio" name="q58" value="B"> B. 3 angles</label>
+<label><input type="radio" name="q58" value="C"> C. 5 angles including the victim’s backside</label>
+<label><input type="radio" name="q58" value="D"> D. 8 angles and overhead</label>
+</div><div class="question" id="q59">
+<p><strong>59.</strong> Which basic question category includes time of occurrence, time of discovery, time of report, and time of arrest?</p>
+<label><input type="radio" name="q59" value="A"> A. What</label>
+<label><input type="radio" name="q59" value="B"> B. When</label>
+<label><input type="radio" name="q59" value="C"> C. Why</label>
+<label><input type="radio" name="q59" value="D"> D. How</label>
+</div><div class="question" id="q60">
+<p><strong>60.</strong> The PRELIMINARY acronym on the sheet includes all of the following except:</p>
+<label><input type="radio" name="q60" value="A"> A. Yield</label>
+<label><input type="radio" name="q60" value="B"> B. Render</label>
+<label><input type="radio" name="q60" value="C"> C. Negotiate</label>
+<label><input type="radio" name="q60" value="D"> D. Proceed</label>
+</div><div class="question" id="q61">
+<p><strong>61.</strong> Property receipts should be:</p>
+<label><input type="radio" name="q61" value="A"> A. Detailed</label>
+<label><input type="radio" name="q61" value="B"> B. Used only for narcotics</label>
+<label><input type="radio" name="q61" value="C"> C. Unsigned</label>
+<label><input type="radio" name="q61" value="D"> D. Brief and general</label>
+</div><div class="question" id="q62">
+<p><strong>62.</strong> The legal authority for the office of the coroner is created in various county codes found in:</p>
+<label><input type="radio" name="q62" value="A"> A. Municipal contracts</label>
+<label><input type="radio" name="q62" value="B"> B. Tax regulations</label>
+<label><input type="radio" name="q62" value="C"> C. Persons statutes annotated</label>
+<label><input type="radio" name="q62" value="D"> D. Vehicle statutes annotated</label>
+</div><div class="question" id="q63">
+<p><strong>63.</strong> As part of the investigation, the coroner shall determine the identity of the deceased and notify the:</p>
+<label><input type="radio" name="q63" value="A"> A. Next of kin</label>
+<label><input type="radio" name="q63" value="B"> B. Media</label>
+<label><input type="radio" name="q63" value="C"> C. Witnesses</label>
+<label><input type="radio" name="q63" value="D"> D. District attorney</label>
+</div><div class="question" id="q64">
+<p><strong>64.</strong> Which is a sign of decomposition associated with putrefaction?</p>
+<label><input type="radio" name="q64" value="A"> A. Immediate skeletonization</label>
+<label><input type="radio" name="q64" value="B"> B. Skin darkening and gas swelling</label>
+<label><input type="radio" name="q64" value="C"> C. Body becoming colder than the room</label>
+<label><input type="radio" name="q64" value="D"> D. Brightening of skin tone</label>
+</div><div class="question" id="q65">
+<p><strong>65.</strong> Rape Shield Law provides that evidence of the victim’s past sexual behavior is:</p>
+<label><input type="radio" name="q65" value="A"> A. Required in every trial</label>
+<label><input type="radio" name="q65" value="B"> B. Admissible if the defense requests it</label>
+<label><input type="radio" name="q65" value="C"> C. Not admissible</label>
+<label><input type="radio" name="q65" value="D"> D. Admissible in summary offenses</label>
+</div><div class="question" id="q66">
+<p><strong>66.</strong> Act 105 provides that which of the following is not a defense to a human trafficking charge?</p>
+<label><input type="radio" name="q66" value="A"> A. Both of the above</label>
+<label><input type="radio" name="q66" value="B"> B. Consent by a witness</label>
+<label><input type="radio" name="q66" value="C"> C. Victim’s past sexual conduct</label>
+<label><input type="radio" name="q66" value="D"> D. Lack of knowledge of the victim’s age</label>
+</div><div class="question" id="q67">
+<p><strong>67.</strong> Emotional abuse includes:</p>
+<label><input type="radio" name="q67" value="A"> A. Failure to pay rent</label>
+<label><input type="radio" name="q67" value="B"> B. Threat of injury, unreasonable confinement, or verbal humiliation</label>
+<label><input type="radio" name="q67" value="C"> C. Only physical striking</label>
+<label><input type="radio" name="q67" value="D"> D. Accidental injury</label>
+</div><div class="question" id="q68">
+<p><strong>68.</strong> According to the sheet, when treating a person for injuries inflicted due to criminal conduct including neglect, who is referenced under the crimes code?</p>
+<label><input type="radio" name="q68" value="A"> A. Emergency rooms, hospitals, and pharmacies</label>
+<label><input type="radio" name="q68" value="B"> B. Fire departments</label>
+<label><input type="radio" name="q68" value="C"> C. Only private doctors</label>
+<label><input type="radio" name="q68" value="D"> D. Only police surgeons</label>
+</div><div class="question" id="q69">
+<p><strong>69.</strong> Financial abuse of an older person means:</p>
+<label><input type="radio" name="q69" value="A"> A. Collecting rent with a receipt</label>
+<label><input type="radio" name="q69" value="B"> B. Helping them manage bank accounts</label>
+<label><input type="radio" name="q69" value="C"> C. Refusing to lend money</label>
+<label><input type="radio" name="q69" value="D"> D. Legally or unethically exploiting cash, credit, funds, or assets without permission</label>
+</div><div class="question" id="q70">
+<p><strong>70.</strong> Physical abuse includes:</p>
+<label><input type="radio" name="q70" value="A"> A. Only accidental bruising</label>
+<label><input type="radio" name="q70" value="B"> B. Infliction of injury, unreasonable confinement, or punishment causing physical harm</label>
+<label><input type="radio" name="q70" value="C"> C. Failure to complete paperwork</label>
+<label><input type="radio" name="q70" value="D"> D. Any medical procedure</label>
+</div><div class="question" id="q71">
+<p><strong>71.</strong> Sexual abuse includes:</p>
+<label><input type="radio" name="q71" value="A"> A. Only conduct involving force by a stranger</label>
+<label><input type="radio" name="q71" value="B"> B. Financial exploitation</label>
+<label><input type="radio" name="q71" value="C"> C. Only verbal comments</label>
+<label><input type="radio" name="q71" value="D"> D. Any non-consensual physical conduct</label>
+</div><div class="question" id="q72">
+<p><strong>72.</strong> Active neglect is:</p>
+<label><input type="radio" name="q72" value="A"> A. The willful deprivation of goods or services necessary to maintain physical or mental health</label>
+<label><input type="radio" name="q72" value="B"> B. Running out of supplies accidentally</label>
+<label><input type="radio" name="q72" value="C"> C. A legal defense</label>
+<label><input type="radio" name="q72" value="D"> D. Temporary confusion by a caregiver</label>
+</div><div class="question" id="q73">
+<p><strong>73.</strong> Passive neglect is:</p>
+<label><input type="radio" name="q73" value="A"> A. Only emotional abuse</label>
+<label><input type="radio" name="q73" value="B"> B. Intentional assault</label>
+<label><input type="radio" name="q73" value="C"> C. Absence of necessities such as food, water, and heat</label>
+<label><input type="radio" name="q73" value="D"> D. Use of punishment</label>
+</div><div class="question" id="q74">
+<p><strong>74.</strong> The sheet states that how many people with dementia will wander?</p>
+<label><input type="radio" name="q74" value="A"> A. 1 in 10</label>
+<label><input type="radio" name="q74" value="B"> B. 9 in 10</label>
+<label><input type="radio" name="q74" value="C"> C. 3 in 10</label>
+<label><input type="radio" name="q74" value="D"> D. 6 in 10</label>
+</div><div class="question" id="q75">
+<p><strong>75.</strong> An elderly person under the sheet is:</p>
+<label><input type="radio" name="q75" value="A"> A. 65 or older with a medical diagnosis or history of senility, dementia, or diminished mental capacity</label>
+<label><input type="radio" name="q75" value="B"> B. Any person in a nursing home</label>
+<label><input type="radio" name="q75" value="C"> C. 60 or older with any disability</label>
+<label><input type="radio" name="q75" value="D"> D. Any adult over 55</label>
+</div><div class="question" id="q76">
+<p><strong>76.</strong> Under Act 13, whom should elder abuse be reported to?</p>
+<label><input type="radio" name="q76" value="A"> A. Only adult protective services</label>
+<label><input type="radio" name="q76" value="B"> B. The local agency on aging, department of health, and law enforcement</label>
+<label><input type="radio" name="q76" value="C"> C. Only the district attorney</label>
+<label><input type="radio" name="q76" value="D"> D. Only local police</label>
+</div><div class="question" id="q77">
+<p><strong>77.</strong> Neglect of a care-dependent person is graded as:</p>
+<label><input type="radio" name="q77" value="A"> A. Always a misdemeanor of the second degree</label>
+<label><input type="radio" name="q77" value="B"> B. Only a civil violation</label>
+<label><input type="radio" name="q77" value="C"> C. Always a summary offense</label>
+<label><input type="radio" name="q77" value="D"> D. A misdemeanor of the first degree for bodily injury or a felony of the first degree for serious bodily injury</label>
+</div><div class="question" id="q78">
+<p><strong>78.</strong> Which is listed as a type of surveillance?</p>
+<label><input type="radio" name="q78" value="A"> A. Predictive</label>
+<label><input type="radio" name="q78" value="B"> B. Judicial</label>
+<label><input type="radio" name="q78" value="C"> C. Arrest</label>
+<label><input type="radio" name="q78" value="D"> D. Reactive</label>
+</div><div class="question" id="q79">
+<p><strong>79.</strong> Entrapment is:</p>
+<label><input type="radio" name="q79" value="A"> A. A defense to criminal prosecution</label>
+<label><input type="radio" name="q79" value="B"> B. A homicide element</label>
+<label><input type="radio" name="q79" value="C"> C. A form of surveillance</label>
+<label><input type="radio" name="q79" value="D"> D. A type of lineup</label>
+</div>
+
+        <div class="controls">
+            <button type="button" onclick="gradeQuiz()">Submit Test</button>
+            <button type="button" class="secondary" onclick="resetQuiz()">Reset</button>
+            <button type="button" class="secondary" onclick="scrollToTopNow()">Back to Top</button>
+        </div>
+    </form>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+const answers = {"q1": "D", "q2": "A", "q3": "D", "q4": "C", "q5": "B", "q6": "C", "q7": "A", "q8": "C", "q9": "A", "q10": "B", "q11": "C", "q12": "A", "q13": "C", "q14": "D", "q15": "B", "q16": "C", "q17": "D", "q18": "C", "q19": "B", "q20": "C", "q21": "D", "q22": "A", "q23": "D", "q24": "C", "q25": "A", "q26": "D", "q27": "A", "q28": "C", "q29": "D", "q30": "C", "q31": "B", "q32": "D", "q33": "A", "q34": "B", "q35": "A", "q36": "B", "q37": "C", "q38": "D", "q39": "A", "q40": "B", "q41": "C", "q42": "D", "q43": "B", "q44": "C", "q45": "D", "q46": "B", "q47": "C", "q48": "A", "q49": "D", "q50": "C", "q51": "A", "q52": "B", "q53": "C", "q54": "A", "q55": "D", "q56": "C", "q57": "A", "q58": "C", "q59": "B", "q60": "C", "q61": "A", "q62": "C", "q63": "A", "q64": "B", "q65": "C", "q66": "A", "q67": "B", "q68": "A", "q69": "D", "q70": "B", "q71": "D", "q72": "A", "q73": "C", "q74": "D", "q75": "A", "q76": "B", "q77": "D", "q78": "C", "q79": "A"};
+const correctText = {"q1": "Girls", "q2": "Fear of consequences", "q3": "Revenge and money", "q4": "Suspect matches the witness description", "q5": "6 photos", "q6": "Perceptions tend to be inaccurate under stress", "q7": "Stand up", "q8": "Hold the scene", "q9": "Prohibit EMS from rendering aid", "q10": "Disturb evidence unless giving aid or making an arrest", "q11": "Record the time property changes hands", "q12": "The date and hour or critical time span of occurrence", "q13": "Natural deaths", "q14": "True", "q15": "Bacterial activity causing decomposition", "q16": "No", "q17": "Homicides, suicides, and sudden unexpected deaths", "q18": "Time of death", "q19": "Yes", "q20": "1 in 5 girls and 1 in 20 boys", "q21": "96 hours", "q22": "Not admissible", "q23": "Doctor", "q24": "No", "q25": "Name, residence address, and photograph", "q26": "Neighbors and those within 1,000 feet or the 25 closest homes", "q27": "Grooming", "q28": "Truck stops", "q29": "Teacher", "q30": "Physical neglect", "q31": "Diarrhea", "q32": "Practice of religious belief", "q33": "Bedwetting after being dry", "q34": "Making premature accusations", "q35": "24 hours", "q36": "Causes bodily injury by failing to provide necessary care", "q37": "Care-dependent person", "q38": "Caretaker", "q39": "Unlawful restraint", "q40": "Neglect", "q41": "Any stage", "q42": "IP address", "q43": "Plain view", "q44": "Search warrant", "q45": "Emails, websites, web server logs, and credit card statements", "q46": "Boundless", "q47": "Social media", "q48": "280 characters", "q49": "Surveillance", "q50": "Protect an undercover officer", "q51": "Credibility and reliability", "q52": "One-officer surveillance", "q53": "In urban areas where traffic is light", "q54": "Positions of surveillance vehicles can be changed frequently", "q55": "Twitter", "q56": "Can be changed easily and frequently", "q57": "A manner in which a crime is committed", "q58": "5 angles including the victim’s backside", "q59": "When", "q60": "Negotiate", "q61": "Detailed", "q62": "Persons statutes annotated", "q63": "Next of kin", "q64": "Skin darkening and gas swelling", "q65": "Not admissible", "q66": "Both of the above", "q67": "Threat of injury, unreasonable confinement, or verbal humiliation", "q68": "Emergency rooms, hospitals, and pharmacies", "q69": "Legally or unethically exploiting cash, credit, funds, or assets without permission", "q70": "Infliction of injury, unreasonable confinement, or punishment causing physical harm", "q71": "Any non-consensual physical conduct", "q72": "The willful deprivation of goods or services necessary to maintain physical or mental health", "q73": "Absence of necessities such as food, water, and heat", "q74": "6 in 10", "q75": "65 or older with a medical diagnosis or history of senility, dementia, or diminished mental capacity", "q76": "The local agency on aging, department of health, and law enforcement", "q77": "A misdemeanor of the first degree for bodily injury or a felony of the first degree for serious bodily injury", "q78": "Arrest", "q79": "A defense to criminal prosecution"};
+
+function updateProgress() {
+    let answered = 0;
+    for (const q in answers) {
+        const selected = document.querySelector(`input[name="${q}"]:checked`);
+        if (selected) answered++;
+    }
+    document.getElementById('answeredCount').textContent = answered;
+    document.getElementById('bar').style.width = `${(answered / Object.keys(answers).length) * 100}%`;
+}
+
+document.querySelectorAll('input[type="radio"]').forEach(el => {
+    el.addEventListener('change', updateProgress);
+});
+
+function gradeQuiz() {
+    let score = 0;
+    let review = [];
+    const total = Object.keys(answers).length;
+
+    for (const q in answers) {
+        const selected = document.querySelector(`input[name="${q}"]:checked`);
+        if (selected && selected.value === answers[q]) {
+            score++;
+        } else {
+            const qNumber = q.replace('q','');
+            const picked = selected ? selected.value : 'No answer';
+            review.push(`
+                <div class="review-item">
+                    <div><strong>Question ${qNumber}</strong></div>
+                    <div class="bad">Your answer: ${picked}</div>
+                    <div class="good">Correct answer: ${answers[q]} — ${correctText[q]}</div>
+                </div>
+            `);
+        }
+    }
+
+    let message = '';
+    const percent = ((score / total) * 100).toFixed(1);
+
+    if (score >= 70) {
+        message = '<p class="good"><strong>Good work.</strong> That was a strong run.</p>';
+    } else if (score >= 60) {
+        message = '<p><strong>Not bad.</strong> You’re close, but tighten up the weak spots.</p>';
+    } else {
+        message = '<p class="bad"><strong>Needs work.</strong> Review the missed areas and run it again.</p>';
+    }
+
+    const result = document.getElementById('result');
+    result.innerHTML = `
+        <h2>Score: ${score} / ${total}</h2>
+        <p><strong>Percent:</strong> ${percent}%</p>
+        ${message}
+        <h3>Missed Questions</h3>
+        ${review.length ? review.join('') : '<p class="good">Perfect score. You didn’t miss any.</p>'}
+    `;
+    result.style.display = 'block';
+    result.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function resetQuiz() {
+    document.getElementById('quizForm').reset();
+    document.getElementById('result').style.display = 'none';
+    updateProgress();
+    window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function scrollToTopNow() {
+    window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+updateProgress();
+</script>
+</body>
+</html>
